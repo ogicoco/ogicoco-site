@@ -914,3 +914,23 @@ html{scroll-padding-top:80px}
 .home-hero .hero-service-links small{font-size:11px;color:#4d6670}
 .home-hero .hero-service-links span{right:8px;font-size:21px}
 }
+
+
+/* Expandable service navigation on the homepage */
+.hero-service-picker{margin:0 0 18px}
+.hero-service-picker>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;padding:13px 18px;border-radius:12px;background:var(--blue-dark);color:#fff;font-size:17px;font-weight:800;line-height:1.4;cursor:pointer;list-style:none}
+.hero-service-picker>summary::-webkit-details-marker{display:none}
+.hero-service-picker>summary::marker{content:""}
+.hero-service-picker>summary:hover{background:#285c6f}
+.hero-service-picker>summary:focus-visible{outline:2px solid var(--blue-dark);outline-offset:4px}
+.service-picker-indicator{position:relative;width:20px;height:20px;flex:0 0 20px}
+.service-picker-indicator::before,.service-picker-indicator::after{content:"";position:absolute;left:3px;top:9px;width:14px;height:2px;border-radius:1px;background:currentColor}
+.service-picker-indicator::after{transform:rotate(90deg)}
+.hero-service-picker[open] .service-picker-indicator::after{transform:rotate(0deg)}
+.home-hero .hero-service-picker .hero-service-links{margin:10px 0 0}
+.hero-service-picker:not([open])>.hero-service-links{display:none}
+@media(max-width:600px){
+.hero-service-picker{margin-bottom:14px}
+.hero-service-picker>summary{min-height:52px;font-size:16px;padding:12px 15px}
+.home-hero .hero-service-picker .hero-service-links{margin-top:8px}
+}
