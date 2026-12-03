@@ -815,6 +815,23 @@ html{scroll-padding-top:90px}
 .home-hero .hero-lead{font-size:16px;line-height:1.65;margin-bottom:16px}
 .home-hero .hero-badges{margin-bottom:18px}
 .home-hero .hero-photo{aspect-ratio:4/5;transform:none}
+.hero-photo-message {
+  margin: 1rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.125rem, 2.25vw, 1.6875rem);
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+}
+.hero-photo-message strong {
+  color: var(--blue-dark);
+  font-size: 1.12em;
+}
+@media (max-width: 900px) {
+  .hero-photo-message {
+    font-size: clamp(0.9375rem, 4.7vw, 1.6875rem);
+  }
+}
 .home-hero .hero-actions{gap:12px}
 .home-hero .hero-actions .btn{padding:14px 20px}
 .home-section{padding:44px 0}
