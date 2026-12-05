@@ -24,11 +24,11 @@ if(button&&menu){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);button.focus()}});
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target)){setMenu(false)}});
 }
-document.querySelectorAll('.service-menu a,.desktop-nav a,.hero-service-links a').forEach(a=>{
+document.querySelectorAll('.service-menu a,.desktop-nav a').forEach(a=>{
   a.addEventListener('click',()=>window.gtag('event','navigation_click',{
     destination:a.getAttribute('href'),
     link_text:(a.textContent||'').trim(),
-    navigation_area:a.closest('.hero-service-links')?'hero':a.closest('.desktop-nav')?'desktop_menu':'menu',
+    navigation_area:a.closest('.desktop-nav')?'desktop_menu':'menu',
     page_path:window.location.pathname
   }));
 });
