@@ -853,7 +853,19 @@ html{scroll-padding-top:90px}
 .classroom-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .classroom-gallery figcaption{font-size:14px;color:var(--muted);margin:8px 0}
 .home-link-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
-.home-cta{margin-top:20px}
+.home-cta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 20px;
+}
+.home-cta p { margin: 0 0 0.5rem; }
+.home-cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.home-cta a:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 3px; }
 .home-address p{color:#526b74;margin:0 0 10px}
 .compact-page-hero{padding:35px 0}
 .compact-page-hero .service-lead{margin-bottom:0}
@@ -889,7 +901,7 @@ html{scroll-padding-top:80px}
 .home-gallery span{font-size:11px;padding:6px 1px}
 .classroom-gallery{grid-template-columns:1fr;gap:18px}
 .home-link-row{gap:12px;margin-top:12px}
-.home-cta .btn{width:100%}
+.home-cta .line-qr { display: none; }
 .home-address{font-size:14px}
 .compact-page-hero{padding:25px 0}
 }

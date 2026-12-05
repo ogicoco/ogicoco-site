@@ -43,10 +43,10 @@ document.querySelectorAll('.home-section a[href^="/"]').forEach(a=>{
     page_path:window.location.pathname
   }));
 });
-document.querySelectorAll('a[href*="page.line.me/971ktbrj"]').forEach((link,index)=>{
+document.querySelectorAll('a[href="https://lin.ee/n5H6svN"], a[href*="page.line.me/971ktbrj"]').forEach((link,index)=>{
   link.addEventListener('click',()=>{
     window.gtag('event','line_click',{
-      link_text:(link.textContent||'').trim(),
+      link_text:link.textContent.trim() || link.getAttribute('aria-label') || '',
       link_url:link.href,
       link_position:index+1,
       page_path:window.location.pathname
