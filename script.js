@@ -43,13 +43,23 @@ document.querySelectorAll('.home-section a[href^="/"]').forEach(a=>{
     page_path:window.location.pathname
   }));
 });
-document.querySelectorAll('a[href="https://lin.ee/n5H6svN"], a[href*="page.line.me/971ktbrj"]').forEach((link,index)=>{
-  link.addEventListener('click',()=>{
-    window.gtag('event','line_click',{
-      link_text:link.textContent.trim() || link.getAttribute('aria-label') || '',
-      link_url:link.href,
-      link_position:index+1,
-      page_path:window.location.pathname
+function lineButtonLocation(link) {
+  if (link.closest('.mobile-sticky')) return 'mobile_sticky';
+  if (link.closest('header')) return 'header';
+  if (link.closest('footer')) return 'footer';
+  return 'content';
+}
+
+document.querySelectorAll('a[data-line-link]').forEach((link, index) => {
+  link.addEventListener('click', () => {
+    window.gtag('event', 'line_click', {
+      page_location: window.location.href,
+      button_location: lineButtonLocation(link),
+      link_url: link.href,
+      link_text: link.textContent.trim() || link.getAttribute('aria-label') || '',
+      link_position: index + 1,
+      page_path: window.location.pathname,
+      link_purpose: link.dataset.lineLink
     });
   });
 });

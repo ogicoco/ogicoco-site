@@ -28,7 +28,8 @@
 - 料金・授業時間の最終確認
 
 ## 連絡先
-- LINE: https://page.line.me/971ktbrj
+- 公式LINEの友だち追加URLとQR画像URLは `line-links.json` で管理しています。公開時にHTMLに反映されます。手元で反映するには `node scripts/sync-line-links.mjs` を実行してください。
+- 新しい友だち追加リンクには `data-line-link="friend_add"`、公式QR画像には `data-line-qr` を付けます。通塾生向け相談リンクには `data-line-link="student_support"` を付け、リンク先は個別に指定します。
 - Instagram: https://www.instagram.com/ogicoco_english
 - Email: ogicoco.english@gmail.com
 - Domain: https://ogicoco.jp
