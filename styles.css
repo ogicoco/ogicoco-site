@@ -804,30 +804,6 @@ html{scroll-padding-top:90px}
 .home-hero .hero-lead{font-size:16px;line-height:1.65;margin-bottom:16px}
 .home-hero .hero-badges{margin-bottom:18px}
 .home-hero .hero-photo{aspect-ratio:4/5;transform:none}
-.hero-photo-message {
-  margin: 1rem 0 0;
-  color: var(--ink);
-  font-size: clamp(1.125rem, 2.25vw, 1.6875rem);
-  font-weight: 800;
-  line-height: 1.5;
-  text-align: center;
-}
-.hero-class-size {
-  margin: 0.5rem 0 0;
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-}
-.hero-photo-message strong {
-  color: var(--blue-dark);
-  font-size: 1.12em;
-}
-@media (max-width: 900px) {
-  .hero-photo-message {
-    font-size: clamp(0.9375rem, 4.7vw, 1.6875rem);
-  }
-}
 .home-hero .hero-actions{gap:12px}
 .home-hero .hero-actions .btn{padding:14px 20px}
 .home-section{padding:44px 0}
@@ -949,12 +925,24 @@ html{scroll-padding-top:80px}
 
 
 /* Homepage hero typography */
-.home-hero .hero-mobile-break{display:none}
-.home-hero .hero-lead{color:#405d68;margin-bottom:24px}
+.home-hero .hero-heading-intro {
+  display: block;
+  margin-bottom: 0.25em;
+  font-size: clamp(1rem, 2.2vw, 1.75rem);
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+.home-hero .hero-lead {
+  margin-bottom: 24px;
+  color: #405d68;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.home-hero .hero-lead strong { color: var(--ink); }
 @media(max-width:600px){
 .home-hero{padding-top:20px}
 .home-hero h1{font-size:clamp(27px,7.6vw,32px);line-height:1.23;margin-bottom:12px}
 .home-hero .eyebrow{font-size:12px;margin-bottom:10px}
-.home-hero .hero-mobile-break{display:initial}
-.home-hero .hero-lead{font-size:14px;line-height:1.65;margin-bottom:20px}
+.home-hero .hero-heading-intro { font-size: clamp(1rem, 4.65vw, 1.375rem); }
+.home-hero .hero-lead{font-size:16px;line-height:1.65;margin-bottom:16px}
 }
