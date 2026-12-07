@@ -905,10 +905,15 @@ html{scroll-padding-top:80px}
 .home-course-links [aria-hidden="true"] {
   font-size: 1.25rem;
 }
-@media (min-width: 900px) {
-  .home-course-links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+@media (max-width: 519px) {
+  .home-course-links { grid-template-columns: 1fr; }
+  .home-course-links a { padding: .65rem .9rem; }
+}
+@media (min-width: 520px) and (max-width: 1039px) {
+  .home-course-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) {
+  .home-course-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* Read-only tuition comparison: deliberately distinct from navigation cards */
