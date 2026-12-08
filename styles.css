@@ -971,45 +971,49 @@ html{scroll-padding-top:80px}
 .compact-page-hero{padding:25px 0}
 }
 
-.home-course-links {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.home-course-links ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+.home-course-links li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.home-course-links ul + ul { border-block-start: 1px solid var(--line); }
 .home-course-links a {
-  gap: 0.5rem;
-  padding: clamp(0.75rem, 1.5vw, 1.125rem);
-}
-.home-course-links a:hover,
-.home-course-links a:focus-visible {
-  border-color: var(--blue-dark);
-}
-.home-course-links strong,
-.home-course-links small {
-  display: block;
-  line-height: 1.5;
-}
-.home-course-links strong {
-  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .5rem .25rem;
+  color: var(--blue-dark);
   font-size: var(--home-body-size);
-  font-weight: 600;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
 }
-.home-course-links small {
-  margin-top: 0.25rem;
-  color: #526b74;
-  font-size: var(--home-label-size);
-  font-weight: 400;
+.home-course-links a:hover { color: var(--ink); }
+.home-course-links a:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: -2px;
+  border-radius: .25rem;
 }
-.home-course-links [aria-hidden="true"] {
-  font-size: 1.25rem;
-}
-@media (max-width: 519px) {
-  .home-course-links { grid-template-columns: 1fr; }
-  .home-course-links a { padding: .65rem .9rem; }
-}
-@media (min-width: 520px) and (max-width: 1039px) {
-  .home-course-links a:last-child:nth-child(odd) { grid-column: 1 / -1; }
-}
-@media (min-width: 1040px) {
-  .home-course-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 48rem) {
+  .home-course-links { display: flex; }
+  .home-course-links ul { gap: clamp(.5rem, 1.8vw, 1.5rem); }
+  .home-course-links li { flex: 0 1 auto; }
+  .home-course-links a { padding-inline: .75rem; }
+  .home-course-links ul + ul {
+    margin-inline-start: 1.25rem;
+    padding-inline-start: 1.25rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--line);
+  }
 }
 
 /* Read-only tuition comparison: deliberately distinct from navigation cards */
