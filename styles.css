@@ -798,29 +798,145 @@
 
 /* Compact homepage and independent school information pages */
 html{scroll-padding-top:90px}
-.home-hero{padding:46px 0 54px}
-.home-hero .hero-grid{gap:40px}
-.home-hero h1{font-size:clamp(36px,4.6vw,60px);margin-bottom:14px}
-.home-hero .hero-lead{font-size:16px;line-height:1.65;margin-bottom:16px}
-.home-hero .hero-badges{margin-bottom:18px}
-.home-hero .hero-photo{aspect-ratio:4/5;transform:none}
-.home-hero .hero-actions{gap:12px}
-.home-hero .hero-actions .btn{padding:14px 20px}
-.home-section{padding:44px 0}
+/* Homepage type scale and spacing */
+.home-page {
+  --home-label-size: clamp(.8125rem, 1.5vw, .9375rem);
+  --home-body-size: clamp(1rem, 1.76vw, 1.125rem);
+  --home-heading-size: clamp(1.375rem, 3.125vw, 2rem);
+  --home-side: 1.25rem;
+  --home-section-space: 2rem;
+  --home-action-space: 1.5rem;
+}
+.home-page .container {
+  width: min(var(--container), calc(100% - 2 * var(--home-side)));
+}
+.home-hero {
+  padding: 1.5rem 0 var(--home-section-space);
+}
+.home-hero .hero-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--home-action-space);
+}
+.home-hero .hero-copy { min-width: 0; text-align: left; }
+.home-hero .eyebrow {
+  margin: 0 0 1rem;
+  color: #526b74;
+  font-size: var(--home-label-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+.home-hero h1 {
+  display: grid;
+  gap: .25rem;
+  margin: 0;
+  color: var(--ink);
+}
+.home-hero .hero-heading-intro {
+  font-size: var(--home-heading-size);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .02em;
+}
+.home-hero h1 em {
+  font-size: clamp(1.75rem, 3.90625vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+}
+.home-page .home-phrase {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.home-hero .hero-lead {
+  margin: 1.25rem 0 0;
+  color: #405d68;
+  font-size: var(--home-body-size);
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: .02em;
+}
+.home-hero .hero-actions { margin-top: var(--home-action-space); }
+.home-hero .hero-actions .btn {
+  min-height: 48px;
+  padding: .75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  text-align: center;
+}
+.home-hero .hero-visual { width: 100%; max-width: none; margin: 0; }
+.home-hero .hero-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 4px solid white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+  transform: none;
+}
+@media (min-width: 901px) {
+  .home-page {
+    --home-side: 2.5rem;
+    --home-section-space: 3rem;
+    --home-action-space: 2rem;
+  }
+  .home-hero { padding-top: 3rem; }
+  .home-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .home-hero .eyebrow { margin-bottom: 1.5rem; }
+  .home-hero h1 { row-gap: .5rem; }
+  .home-hero .hero-lead { margin-top: 1.5rem; }
+  .home-hero .hero-visual { align-self: end; }
+}
+
+.home-section {
+  padding: var(--home-section-space) 0;
+  font-size: var(--home-body-size);
+  line-height: 1.8;
+  letter-spacing: .02em;
+}
+.home-section .eyebrow {
+  font-size: var(--home-label-size);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  margin: 0 0 .5rem;
+}
 .home-tint{background:#f6fafb}
-.home-heading{margin-bottom:20px}
-.home-heading h2,.home-feature h2,.home-teacher h2{font-size:clamp(25px,3.3vw,34px);letter-spacing:-.02em;line-height:1.4;margin:0 0 7px}
+.home-heading { margin-bottom: 1.25rem; }
+.home-section h2 {
+  margin: 0 0 .5rem;
+  font-size: var(--home-heading-size);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
 .home-heading p,.home-feature p:not(.eyebrow),.home-teacher p:not(.eyebrow){color:#526b74;margin:0 0 10px}
-.home-detail-link{display:block;margin:16px 0 0;color:var(--blue-dark);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.home-section .text-link,
+.home-detail-link {
+  color: var(--blue-dark);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.home-detail-link { display: block; margin-top: 1rem; }
+.home-section .service-related a,
+.home-section .time-cards strong { font-weight: 600; }
+.home-section .time-cards span { font-weight: 500; }
 .home-feature{display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
 .home-feature img{width:100%;max-height:210px;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
 .home-teacher{display:grid;grid-template-columns:180px minmax(0,1fr);gap:30px;align-items:center}
 .home-teacher img{width:100%;height:auto;border-radius:18px}
-.home-teacher .home-teacher-name{color:var(--ink);font-weight:800;font-size:18px}
+.home-teacher .home-teacher-name { color: var(--ink); font-weight: 600; }
 .home-gallery,.classroom-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-gallery a{position:relative;display:block;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none}
 .home-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.home-gallery span{display:block;font-weight:700;font-size:13px;text-align:center;padding:8px 2px}
+.home-gallery span { display: block; padding: .5rem .125rem; text-align: center; text-wrap: balance; font-size: var(--home-label-size); font-weight: 500; line-height: 1.5; }
 .classroom-gallery figure{margin:0}
 .classroom-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .classroom-gallery figcaption{font-size:14px;color:var(--muted);margin:8px 0}
@@ -841,38 +957,17 @@ html{scroll-padding-top:90px}
 .home-address p{color:#526b74;margin:0 0 10px}
 .compact-page-hero{padding:35px 0}
 .compact-page-hero .service-lead{margin-bottom:0}
-@media(max-width:900px){.home-hero .hero-grid{gap:26px}.home-hero .hero-visual{width:100%}.home-hero .hero-photo{aspect-ratio:16/9}}
 @media(max-width:600px){
 html{scroll-padding-top:80px}
-.home-hero{padding:22px 0 26px}
-.home-hero h1{font-size:32px;line-height:1.18;margin-bottom:12px}
-.home-hero .eyebrow{font-size:11px;letter-spacing:.04em}
-.home-hero .hero-lead{font-size:15px;line-height:1.65;margin-bottom:12px}
-.home-hero .hero-badges{margin-bottom:13px}
-.home-hero .hero-actions{gap:7px}
-.home-hero .hero-actions .btn{display:none}
-.home-hero .hero-actions .text-link{margin:0;font-size:14px}
-.home-hero .hero-grid{gap:17px}
-.home-hero .hero-photo{aspect-ratio:16/9;border-width:4px;border-radius:18px}
-.home-section{padding:28px 0}
-.home-heading{margin-bottom:14px}
-.home-heading h2,.home-feature h2,.home-teacher h2{font-size:23px}
-.home-heading p,.home-feature p,.home-teacher p{font-size:14px}
-.home-detail-link,.home-link-row a,.home-feature .text-link,.home-teacher .text-link{font-size:14px}
 .home-feature{grid-template-columns:minmax(0,1fr) 100px;gap:13px}
-.home-feature h2{font-size:21px}
 .home-feature img{aspect-ratio:4/5;max-height:none;border-radius:12px}
 .home-teacher{grid-template-columns:100px minmax(0,1fr);gap:15px;align-items:center}
 .home-teacher img{border-radius:12px}
-.home-teacher h2{font-size:19px}
-.home-teacher .home-teacher-name{font-size:16px}
 .home-gallery,.classroom-gallery{gap:7px}
 .home-gallery a{border-radius:10px}
-.home-gallery span{font-size:11px;padding:6px 1px}
 .classroom-gallery{grid-template-columns:1fr;gap:18px}
 .home-link-row{gap:12px;margin-top:12px}
 .home-cta .line-qr { display: none; }
-.home-address{font-size:14px}
 .compact-page-hero{padding:25px 0}
 }
 
@@ -894,12 +989,13 @@ html{scroll-padding-top:80px}
 }
 .home-course-links strong {
   color: var(--ink);
-  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  font-size: var(--home-body-size);
+  font-weight: 600;
 }
 .home-course-links small {
   margin-top: 0.25rem;
   color: #526b74;
-  font-size: 0.875rem;
+  font-size: var(--home-label-size);
   font-weight: 400;
 }
 .home-course-links [aria-hidden="true"] {
@@ -918,36 +1014,12 @@ html{scroll-padding-top:80px}
 
 /* Read-only tuition comparison: deliberately distinct from navigation cards */
 .home-price-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0;color:var(--ink);border-top:1px solid #d8e6eb;border-bottom:1px solid #d8e6eb;text-align:center}
-.home-price-table th{padding:15px 4px 3px;font-size:15px;font-weight:700;color:var(--muted)}
-.home-price-table td{padding:2px 4px 15px;font-size:clamp(21px,3vw,34px);font-weight:800;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-price-table th{padding:15px 4px 3px;font-size:var(--home-label-size);font-weight:500;color:var(--muted)}
+.home-price-table td{padding:2px 4px 15px;font-size:clamp(1rem,2.2vw,1.5rem);font-weight:600;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
 .home-price-table th+th,.home-price-table td+td{border-left:1px solid #e3edf0}
-.home-price-table small{font-size:14px;margin-left:2px}
+.home-price-table small{font-size:.8125rem;font-weight:500;margin-left:2px}
 @media(max-width:600px){
-.home-price-table th{padding:12px 2px 3px;font-size:13px}
-.home-price-table td{padding:3px 2px 12px;font-size:clamp(15px,4.8vw,22px)}
-.home-price-table small{font-size:10px;margin-left:1px}
-}
-
-
-/* Homepage hero typography */
-.home-hero .hero-heading-intro {
-  display: block;
-  margin-bottom: 0.25em;
-  font-size: clamp(1rem, 2.2vw, 1.75rem);
-  letter-spacing: normal;
-  line-height: 1.45;
-}
-.home-hero .hero-lead {
-  margin-bottom: 24px;
-  color: #405d68;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-.home-hero .hero-lead strong { color: var(--ink); }
-@media(max-width:600px){
-.home-hero{padding-top:20px}
-.home-hero h1{font-size:clamp(27px,7.6vw,32px);line-height:1.23;margin-bottom:12px}
-.home-hero .eyebrow{font-size:12px;margin-bottom:10px}
-.home-hero .hero-heading-intro { font-size: clamp(1rem, 4.65vw, 1.375rem); }
-.home-hero .hero-lead{font-size:16px;line-height:1.65;margin-bottom:16px}
+.home-price-table th{padding:12px 2px 3px}
+.home-price-table td{padding:3px 2px 12px;font-size:clamp(1rem,4.5vw,1.25rem)}
+.home-price-table small{font-size:.75rem;margin-left:1px}
 }
