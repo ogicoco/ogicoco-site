@@ -971,8 +971,13 @@ html{scroll-padding-top:80px}
 .compact-page-hero{padding:25px 0}
 }
 
+.home-course-links {
+  display: grid;
+  gap: .5rem;
+}
 .home-course-links ul {
   display: flex;
+  gap: .5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -981,39 +986,38 @@ html{scroll-padding-top:80px}
   flex: 1 1 0;
   min-width: 0;
 }
-.home-course-links ul + ul { border-block-start: 1px solid var(--line); }
 .home-course-links a {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: .5rem .25rem;
+  border: 1px solid #78929c;
+  border-radius: .625rem;
+  background: var(--white);
   color: var(--blue-dark);
   font-size: var(--home-body-size);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.5;
   text-align: center;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .24em;
+  text-decoration: none;
 }
-.home-course-links a:hover { color: var(--ink); }
+.home-course-links a:hover,
+.home-course-links a:active {
+  border-color: var(--blue-dark);
+  background: var(--blue-pale);
+}
 .home-course-links a:focus-visible {
   outline: 2px solid var(--blue-dark);
-  outline-offset: -2px;
-  border-radius: .25rem;
+  outline-offset: 2px;
 }
 @media (min-width: 48rem) {
-  .home-course-links { display: flex; }
-  .home-course-links ul { gap: clamp(.5rem, 1.8vw, 1.5rem); }
-  .home-course-links li { flex: 0 1 auto; }
-  .home-course-links a { padding-inline: .75rem; }
-  .home-course-links ul + ul {
-    margin-inline-start: 1.25rem;
-    padding-inline-start: 1.25rem;
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--line);
+  .home-course-links {
+    display: flex;
+    gap: 1rem;
   }
+  .home-course-links li { flex: 0 1 auto; }
+  .home-course-links a { padding-inline: 1rem; }
 }
 
 /* Read-only tuition comparison: deliberately distinct from navigation cards */
