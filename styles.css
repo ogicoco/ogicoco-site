@@ -805,7 +805,7 @@ html{scroll-padding-top:90px}
   --home-heading-size: clamp(1.375rem, 3.125vw, 2rem);
   --home-side: 1.25rem;
   --home-section-space: 2rem;
-  --home-action-space: 1.5rem;
+  --home-hero-gap: 1.5rem;
 }
 .home-page .container {
   width: min(var(--container), calc(100% - 2 * var(--home-side)));
@@ -816,7 +816,7 @@ html{scroll-padding-top:90px}
 .home-hero .hero-grid {
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--home-action-space);
+  gap: var(--home-hero-gap);
 }
 .home-hero .hero-copy { min-width: 0; text-align: left; }
 .home-hero .eyebrow {
@@ -858,16 +858,6 @@ html{scroll-padding-top:90px}
   line-height: 1.8;
   letter-spacing: .02em;
 }
-.home-hero .hero-actions { margin-top: var(--home-action-space); }
-.home-hero .hero-actions .btn {
-  min-height: 48px;
-  padding: .75rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: .02em;
-  text-align: center;
-}
 .home-hero .hero-visual { width: 100%; max-width: none; margin: 0; }
 .home-hero .hero-photo {
   width: 100%;
@@ -881,7 +871,7 @@ html{scroll-padding-top:90px}
   .home-page {
     --home-side: 2.5rem;
     --home-section-space: 3rem;
-    --home-action-space: 2rem;
+    --home-hero-gap: 2rem;
   }
   .home-hero { padding-top: 3rem; }
   .home-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
